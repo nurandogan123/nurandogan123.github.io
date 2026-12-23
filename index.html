@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Nuran's personal corner of the internet, filled with books, code, stories and cats.">
+  <title>Nuran's Little Corner</title>
+
+  <style>
+
+    /* WEBSITE COLORS */
+
+    :root {
+      --paper: #fcf8f2;
+      --ink: #2f2837;
+      --muted: #6a5e70;
+      --purple: #7253a6;
+      --lavender: #e5d9f5;
+      --pink: #f7dce5;
+      --mint: #dfefe3;
+      --peach: #fbe4ce;
+      --line: #e1d9df;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* GENERAL STYLES */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #875cc3;
+      outline-offset: 5px;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 32px;
+    }
+
+    /* NAVIGATION BAR */
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 88px;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: -1.5px;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .navlinks a:hover {
+      color: var(--purple);
+    }
+
+    /* INTRODUCTION SECTION */
+
+    .hero {
+      padding: 70px 0 82px;
+      display: grid;
+      grid-template-columns: 1.11fr .89fr;
+      align-items: center;
+      gap: 68px;
+    }
+
+    .eyebrow {
+      font: 600 13px var(--mono);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin: 0 0 18px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(52px, 7.2vw, 88px);
+      letter-spacing: -.065em;
+      line-height: .99;
+      margin: 0 0 26px;
+    }
+
+    .hero h1 em {
+      font-weight: 400;
+      color: var(--purple);
+    }
+
+    .lead {
+      max-width: 485px;
+      font-size: 19px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0 0 25px;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 32px;
+    }
+
+    .fact {
+      border: 1px solid #d9cce6;
+      border-radius: 40px;
+      padding: 4px 12px;
+      color: #654b8a;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 21px;
+      border-radius: 10px;
+      background: #7654a8;
+      color: white;
+      font-weight: 650;
+      box-shadow: 0 3px 0 #4e3672;
+    }
+
+    .primary:hover {
+      background: #664595;
+    }
+
+    /* DECORATIVE NOTEBOOK */
+
+    .hero-art {
+      position: relative;
+      min-height: 400px;
+      display: grid;
+      place-items: center;
+      background: #e8dff7;
+      border: 1px solid #d7c9ed;
+      border-radius: 47% 47% 26% 26% / 43% 43% 21% 21%;
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed #b8a2d7;
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    .notebook {
+      position: relative;
+      width: 76%;
+      height: 260px;
+      max-width: 310px;
+      padding: 31px 22px 22px 39px;
+      background: #fffdfa;
+      border: 1px solid #cbbdd4;
+      border-radius: 3px 14px 14px 3px;
+      box-shadow: 9px 13px 0 #b9a7db,
+        0 12px 30px #58457827;
+      transform: rotate(-7deg);
+      overflow: hidden;
+    }
+
+    .notebook::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 18px;
+      background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 25px,
+        #ded8e8 26px,
+        transparent 27px
+      );
+      z-index: 0;
+    }
+
+    .notebook::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 29px;
+      border-left: 1px solid #e9bccc;
+    }
+
+    .notebook > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .notebook small {
+      font: bold 12px var(--mono);
+      color: #896bb3;
+    }
+
+    .notebook h2 {
+      font: italic 40px/.95 Georgia, serif;
+      color: #413451;
+      margin: 18px 0;
+    }
+
+    .notebook p {
+      font: 14px/1.8 var(--mono);
+      color: #685a7d;
+      margin: 0;
+    }
+
+    /* NOTEBOOK STICKERS */
+
+    .sticker {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d1c3df;
+      background: white;
+      box-shadow: 3px 5px 0 #a28ac777;
+      border-radius: 16px;
+      width: 94px;
+      height: 90px;
+      font-size: 47px;
+      transform: rotate(12deg);
+    }
+
+    .sticker.cat {
+      right: -5px;
+      top: 18px;
+      background: #f8e4dc;
+    }
+
+    .sticker.code {
+      bottom: 9px;
+      right: 22px;
+      background: #e2efdd;
+      color: #577c61;
+      font: 700 29px var(--mono);
+      transform: rotate(-4deg);
+    }
+
+    .sticker.book {
+      bottom: 30px;
+      left: -16px;
+      background: #f9e5b9;
+      transform: rotate(-14deg);
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 35px;
+      color: #9876c9;
+    }
+
+    .sparkle.one {
+      top: 15px;
+      left: 32px;
+    }
+
+    .sparkle.two {
+      bottom: 13px;
+      left: 40%;
+    }
+
+    /* HOBBIES SECTION */
+
+    .section {
+      padding: 55px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 20px;
+    }
+
+    .section h2 {
+      font: 400 clamp(34px, 5vw, 49px)/1.05 Georgia, serif;
+      letter-spacing: -1.7px;
+      margin: 0 0 16px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 0 32px;
+    }
+
+    .hobbies {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .hobby {
+      position: relative;
+      min-height: 235px;
+      padding: 24px 20px;
+      border: 1px solid rgba(76, 53, 86, .1);
+      border-radius: 15px;
+      transition: transform .2s;
+    }
+
+    .hobby:hover {
+      transform: translateY(-4px);
+    }
+
+    .hobby:nth-child(1) {
+      background: var(--peach);
+    }
+
+    .hobby:nth-child(2) {
+      background: var(--lavender);
+    }
+
+    .hobby:nth-child(3) {
+      background: var(--pink);
+    }
+
+    .hobby:nth-child(4) {
+      background: var(--mint);
+    }
+
+    .symbol {
+      display: inline-grid;
+      place-items: center;
+      height: 58px;
+      width: 58px;
+      background: #fff9;
+      border-radius: 14px;
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .hobby h3 {
+      font: 600 24px Georgia, serif;
+      margin: 0 0 8px;
+    }
+
+    .hobby p {
+      font-size: 14px;
+      margin: 0;
+      color: #5a4b60;
+      line-height: 1.6;
+    }
+
+    /* CODING PROJECT SECTION */
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      gap: 42px;
+      align-items: center;
+      background: #f0e8f9;
+      border: 1px solid #ddd0ed;
+      border-radius: 23px;
+      padding: 34px;
+      margin-top: 28px;
+    }
+
+    .project h3 {
+      font: 400 32px/1.05 Georgia, serif;
+      margin: 15px 0;
+    }
+
+    .project p {
+      color: var(--muted);
+      margin: 0 0 15px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #5b417e;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status::before {
+      content: "";
+      height: 8px;
+      width: 8px;
+      background: #916dc5;
+      border-radius: 50%;
+    }
+
+    /* INTERACTIVE CODE EDITOR */
+
+    .editor {
+      border-radius: 13px;
+      background: #292431;
+      color: #ede5fc;
+      overflow: hidden;
+      box-shadow: 0 12px 25px #32204320;
+    }
+
+    .editorbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #393240;
+      padding: 12px 16px;
+      font: 12px var(--mono);
+      color: #d8cbe6;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f0a6b0;
+    }
+
+    .dots i:nth-child(2) {
+      background: #f1ce92;
+    }
+
+    .dots i:nth-child(3) {
+      background: #acd5b4;
+    }
+
+    .editor pre {
+      font: 13px/1.95 var(--mono);
+      padding: 20px 18px 12px;
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .token {
+      color: #e5a5ea;
+    }
+
+    .string {
+      color: #c6e3a0;
+    }
+
+    .comment {
+      color: #b1a5c4;
+    }
+
+    .terminal {
+      border-top: 1px solid #51465c;
+      margin: 0 16px 16px;
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .terminal label {
+      font: 11px var(--mono);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #bcafd0;
+    }
+
+    .terminal output {
+      font: 13px/1.5 var(--mono);
+      min-height: 25px;
+      color: #c7e6ba;
+    }
+
+    .run {
+      justify-self: start;
+      border: 0;
+      background: #dac9f7;
+      color: #332644;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .run:hover {
+      background: #edddff;
+    }
+
+    /* FOOTER */
+
+    .end {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .end strong {
+      color: #7253a6;
+    }
+
+    .end a {
+      font-weight: 650;
+    }
+
+    .end a:hover {
+      text-decoration: underline;
+    }
+
+    /* MOBILE SCREEN STYLES */
+
+    @media (max-width: 770px) {
+      .wrap {
+        padding: 0 22px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 37px 0 54px;
+      }
+
+      .hero-art {
+        width: min(430px, 95%);
+        margin: auto;
+        min-height: 360px;
+      }
+
+      .hobbies {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+      }
+
+      .nav {
+        min-height: 75px;
+      }
+
+      .navlinks {
+        gap: 16px;
+      }
+
+      .section {
+        padding: 43px 0;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .navlinks {
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .brand {
+        font-size: 22px;
+      }
+
+      .hobby {
+        padding: 16px;
+        min-height: 205px;
+      }
+
+      .hobby h3 {
+        font-size: 21px;
+      }
+
+      .hero-art {
+        min-height: 325px;
+      }
+
+      .sticker {
+        width: 76px;
+        height: 72px;
+        font-size: 38px;
+      }
+
+      .notebook {
+        height: 230px;
+      }
+
+      .end {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hobby {
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap" id="top">
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="nav">
+
+      <a href="#top" class="brand">nuran<span>.</span></a>
+
+      <nav class="navlinks" aria-label="Page navigation">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#project">Project</a>
+      </nav>
+
+    </header>
+
+    <main>
+
+      <!-- ABOUT ME -->
+
+      <section class="hero" id="about">
+
+        <div>
+
+          <p class="eyebrow">Hello, world!</p>
+
+          <h1>
+            Hi, I'm<br>
+            <em>Nuran Doğan.</em>
+          </h1>
+
+          <p class="lead">
+            I'm a Grade 7 student who loves getting lost
+            in a good book, writing, creating things with
+            code, and everything to do with cats.
+          </p>
+
+          <div class="facts">
+            <span class="fact">12 years old</span>
+            <span class="fact">Born in 2014</span>
+            <span class="fact">Grade 7</span>
+          </div>
+
+          <a class="primary" href="#interests">
+            Get to know me
+            <span aria-hidden="true">✦</span>
+          </a>
+
+        </div>
+
+        <!-- NOTEBOOK ILLUSTRATION -->
+
+        <div class="hero-art"
+             aria-label="Illustrated notebook with cat, book and coding stickers"
+             role="img">
+
+          <span class="sparkle one" aria-hidden="true">✦</span>
+
+          <div class="notebook">
+            <small>MY LITTLE CORNER</small>
+
+            <h2>
+              Read.<br>
+              Write.<br>
+              Create.
+            </h2>
+
+            <p>print("hello world!")</p>
+          </div>
+
+          <div class="sticker cat" aria-hidden="true">🐱</div>
+          <div class="sticker book" aria-hidden="true">📖</div>
+          <div class="sticker code" aria-hidden="true">&lt;/&gt;</div>
+
+          <span class="sparkle two" aria-hidden="true">✧</span>
+
+        </div>
+
+      </section>
+
+      <!-- MY INTERESTS -->
+
+      <section class="section" id="interests">
+
+        <h2>Things I love</h2>
+
+        <p class="section-intro">
+          A little collection of things that make me, me.
+        </p>
+
+        <div class="hobbies">
+
+          <article class="hobby">
+            <div class="symbol" aria-hidden="true">📚</div>
+            <h3>Reading</h3>
+            <p>
+              Discovering new worlds, one page at a time.
+            </p>
+          </article>
+
+          <article class="hobby">
+            <div class="symbol" aria-hidden="true">💻</div>
+            <h3>Coding</h3>
+            <p>
+              Turning ideas into things that actually work.
+            </p>
+          </article>
+
+          <article class="hobby">
+            <div class="symbol" aria-hidden="true">✍️</div>
+            <h3>Writing</h3>
+            <p>
+              Putting thoughts, stories and imagination
+              into words.
+            </p>
+          </article>
+
+          <article class="hobby">
+            <div class="symbol" aria-hidden="true">🐾</div>
+            <h3>Cats</h3>
+            <p>
+              Because life is a little better with some
+              whiskers and paws.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- MY CODING PROJECT -->
+
+      <section class="section" id="project">
+
+        <h2>What I'm working on</h2>
+
+        <div class="project">
+
+          <div>
+
+            <span class="status">In progress</span>
+
+            <h3>My coding project</h3>
+
+            <p>
+              I'm currently building a project with code,
+              learning and experimenting as I go.
+            </p>
+
+            <p>
+              Here's a tiny interactive coding example
+              to try while my project is taking shape.
+            </p>
+
+          </div>
+
+          <!-- CODE EXAMPLE -->
+
+          <div class="editor">
+
+            <div class="editorbar">
+
+              <span class="dots" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+
+              <span>hello.py · example</span>
+
+            </div>
+
+            <pre><span class="comment"># A little bit of creative code</span>
+name = <span class="string">"Nuran"</span>
+<span class="token">print</span>(<span class="string">f"Hello! I'm {name}. ✨"</span>)</pre>
+
+            <div class="terminal">
+
+              <label for="output">Output</label>
+
+              <output id="output" aria-live="polite">
+                Ready to run...
+              </output>
+
+              <button type="button" class="run" id="run">
+                ▶ Run example
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="end">
+
+      <span>
+        Made for <strong>Nuran</strong>
+        with a little curiosity and creativity. ♡
+      </span>
+
+      <a href="#top">Back to top</a>
+
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    document.getElementById("run")
+      .addEventListener("click", function () {
+
+        document.getElementById("output").textContent =
+          "Hello! I'm Nuran. ✨";
+
+        this.textContent = "▶ Run again";
+
+      });
+
+  </script>
+
+</body>
+</html>
