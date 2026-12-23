@@ -6,26 +6,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Nuran's personal corner of the internet, filled with books, code, stories and cats.">
+
   <title>Nuran's Little Corner</title>
 
   <style>
 
-    /* WEBSITE COLORS */
+    /* SPRING COLOR PALETTE */
 
     :root {
-      --paper: #fcf8f2;
-      --ink: #2f2837;
-      --muted: #6a5e70;
-      --purple: #7253a6;
-      --lavender: #e5d9f5;
-      --pink: #f7dce5;
-      --mint: #dfefe3;
-      --peach: #fbe4ce;
-      --line: #e1d9df;
+      --paper: #fffaf3;
+      --ink: #303f39;
+      --muted: #586b61;
+      --rose: #a34f70;
+      --blush: #f8d9e4;
+      --pink: #f9dce7;
+      --mint: #d8efe2;
+      --cream: #fff0d9;
+      --line: #e5e9df;
       --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
     }
 
-    /* GENERAL STYLES */
+    /* GENERAL WEBSITE STYLES */
 
     * {
       box-sizing: border-box;
@@ -37,7 +38,12 @@
 
     body {
       margin: 0;
-      background: var(--paper);
+      background: linear-gradient(
+        140deg,
+        #fff7f8 0%,
+        var(--paper) 45%,
+        #f2fbf5 100%
+      );
       color: var(--ink);
       font: 16px/1.65 system-ui, -apple-system,
         BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -54,7 +60,7 @@
 
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid #875cc3;
+      outline: 3px solid #4d8f72;
       outline-offset: 5px;
     }
 
@@ -82,7 +88,7 @@
     }
 
     .brand span {
-      color: var(--purple);
+      color: var(--rose);
     }
 
     .navlinks {
@@ -94,10 +100,10 @@
     }
 
     .navlinks a:hover {
-      color: var(--purple);
+      color: var(--rose);
     }
 
-    /* INTRODUCTION SECTION */
+    /* ABOUT ME SECTION */
 
     .hero {
       padding: 70px 0 82px;
@@ -111,7 +117,7 @@
       font: 600 13px var(--mono);
       letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: var(--purple);
+      color: var(--rose);
       margin: 0 0 18px;
     }
 
@@ -126,7 +132,7 @@
 
     .hero h1 em {
       font-weight: 400;
-      color: var(--purple);
+      color: var(--rose);
     }
 
     .lead {
@@ -145,10 +151,10 @@
     }
 
     .fact {
-      border: 1px solid #d9cce6;
+      border: 1px solid #cbe4d7;
       border-radius: 40px;
       padding: 4px 12px;
-      color: #654b8a;
+      color: #3d7259;
       font-size: 13px;
       font-weight: 650;
     }
@@ -159,25 +165,25 @@
       gap: 10px;
       padding: 12px 21px;
       border-radius: 10px;
-      background: #7654a8;
+      background: #44775f;
       color: white;
       font-weight: 650;
-      box-shadow: 0 3px 0 #4e3672;
+      box-shadow: 0 3px 0 #315b47;
     }
 
     .primary:hover {
-      background: #664595;
+      background: #35654e;
     }
 
-    /* DECORATIVE NOTEBOOK */
+    /* DECORATIVE SPRING NOTEBOOK */
 
     .hero-art {
       position: relative;
       min-height: 400px;
       display: grid;
       place-items: center;
-      background: #e8dff7;
-      border: 1px solid #d7c9ed;
+      background: #d9f0e4;
+      border: 1px solid #bcdcca;
       border-radius: 47% 47% 26% 26% / 43% 43% 21% 21%;
       overflow: visible;
       isolation: isolate;
@@ -187,7 +193,7 @@
       content: "";
       position: absolute;
       inset: 18px;
-      border: 1px dashed #b8a2d7;
+      border: 1px dashed #a0cab3;
       border-radius: inherit;
       z-index: -1;
     }
@@ -198,11 +204,11 @@
       height: 260px;
       max-width: 310px;
       padding: 31px 22px 22px 39px;
-      background: #fffdfa;
-      border: 1px solid #cbbdd4;
+      background: #fffaf3;
+      border: 1px solid #e1c1ce;
       border-radius: 3px 14px 14px 3px;
-      box-shadow: 9px 13px 0 #b9a7db,
-        0 12px 30px #58457827;
+      box-shadow: 9px 13px 0 #e9b5c8,
+        0 12px 30px #44655327;
       transform: rotate(-7deg);
       overflow: hidden;
     }
@@ -214,7 +220,7 @@
       background: repeating-linear-gradient(
         transparent 0px,
         transparent 25px,
-        #ded8e8 26px,
+        #e8e5da 26px,
         transparent 27px
       );
       z-index: 0;
@@ -226,7 +232,7 @@
       top: 0;
       bottom: 0;
       left: 29px;
-      border-left: 1px solid #e9bccc;
+      border-left: 1px solid #e8a9c2;
     }
 
     .notebook > * {
@@ -236,30 +242,30 @@
 
     .notebook small {
       font: bold 12px var(--mono);
-      color: #896bb3;
+      color: #a34f70;
     }
 
     .notebook h2 {
       font: italic 40px/.95 Georgia, serif;
-      color: #413451;
+      color: #91445f;
       margin: 18px 0;
     }
 
     .notebook p {
       font: 14px/1.8 var(--mono);
-      color: #685a7d;
+      color: #456c58;
       margin: 0;
     }
 
-    /* NOTEBOOK STICKERS */
+    /* CUTE STICKERS AND FLOWERS */
 
     .sticker {
       position: absolute;
       display: grid;
       place-items: center;
-      border: 1px solid #d1c3df;
+      border: 1px solid #d2e5d8;
       background: white;
-      box-shadow: 3px 5px 0 #a28ac777;
+      box-shadow: 3px 5px 0 #76ab9277;
       border-radius: 16px;
       width: 94px;
       height: 90px;
@@ -270,14 +276,14 @@
     .sticker.cat {
       right: -5px;
       top: 18px;
-      background: #f8e4dc;
+      background: #f7d4df;
     }
 
     .sticker.code {
       bottom: 9px;
       right: 22px;
-      background: #e2efdd;
-      color: #577c61;
+      background: #e5f4e9;
+      color: #3f755a;
       font: 700 29px var(--mono);
       transform: rotate(-4deg);
     }
@@ -285,14 +291,14 @@
     .sticker.book {
       bottom: 30px;
       left: -16px;
-      background: #f9e5b9;
+      background: #fff0d9;
       transform: rotate(-14deg);
     }
 
     .sparkle {
       position: absolute;
       font-size: 35px;
-      color: #9876c9;
+      color: #c87598;
     }
 
     .sparkle.one {
@@ -305,7 +311,7 @@
       left: 40%;
     }
 
-    /* HOBBIES SECTION */
+    /* MY INTERESTS SECTION */
 
     .section {
       padding: 55px 0;
@@ -335,7 +341,7 @@
       position: relative;
       min-height: 235px;
       padding: 24px 20px;
-      border: 1px solid rgba(76, 53, 86, .1);
+      border: 1px solid rgba(64, 110, 84, .12);
       border-radius: 15px;
       transition: transform .2s;
     }
@@ -345,19 +351,19 @@
     }
 
     .hobby:nth-child(1) {
-      background: var(--peach);
-    }
-
-    .hobby:nth-child(2) {
-      background: var(--lavender);
-    }
-
-    .hobby:nth-child(3) {
       background: var(--pink);
     }
 
-    .hobby:nth-child(4) {
+    .hobby:nth-child(2) {
       background: var(--mint);
+    }
+
+    .hobby:nth-child(3) {
+      background: var(--cream);
+    }
+
+    .hobby:nth-child(4) {
+      background: var(--blush);
     }
 
     .symbol {
@@ -379,19 +385,19 @@
     .hobby p {
       font-size: 14px;
       margin: 0;
-      color: #5a4b60;
+      color: #4c6055;
       line-height: 1.6;
     }
 
-    /* CODING PROJECT SECTION */
+    /* MY CODING PROJECT */
 
     .project {
       display: grid;
       grid-template-columns: 1fr 1.04fr;
       gap: 42px;
       align-items: center;
-      background: #f0e8f9;
-      border: 1px solid #ddd0ed;
+      background: #e8f5ed;
+      border: 1px solid #c7e3d1;
       border-radius: 23px;
       padding: 34px;
       margin-top: 28px;
@@ -411,7 +417,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: #5b417e;
+      color: #3d7259;
       font-size: 13px;
       font-weight: 700;
     }
@@ -420,7 +426,7 @@
       content: "";
       height: 8px;
       width: 8px;
-      background: #916dc5;
+      background: #69a886;
       border-radius: 50%;
     }
 
@@ -428,20 +434,20 @@
 
     .editor {
       border-radius: 13px;
-      background: #292431;
-      color: #ede5fc;
+      background: #253e34;
+      color: #f2fff7;
       overflow: hidden;
-      box-shadow: 0 12px 25px #32204320;
+      box-shadow: 0 12px 25px #284b3c20;
     }
 
     .editorbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #393240;
+      background: #355345;
       padding: 12px 16px;
       font: 12px var(--mono);
-      color: #d8cbe6;
+      color: #d5e9db;
     }
 
     .dots {
@@ -473,19 +479,19 @@
     }
 
     .token {
-      color: #e5a5ea;
+      color: #f8bfd3;
     }
 
     .string {
-      color: #c6e3a0;
+      color: #b9ebcf;
     }
 
     .comment {
-      color: #b1a5c4;
+      color: #b2ccb8;
     }
 
     .terminal {
-      border-top: 1px solid #51465c;
+      border-top: 1px solid #496c59;
       margin: 0 16px 16px;
       padding-top: 10px;
       display: grid;
@@ -496,20 +502,20 @@
       font: 11px var(--mono);
       letter-spacing: 1px;
       text-transform: uppercase;
-      color: #bcafd0;
+      color: #c7e4d1;
     }
 
     .terminal output {
       font: 13px/1.5 var(--mono);
       min-height: 25px;
-      color: #c7e6ba;
+      color: #bde6cf;
     }
 
     .run {
       justify-self: start;
       border: 0;
-      background: #dac9f7;
-      color: #332644;
+      background: #f8d5e2;
+      color: #573344;
       padding: 7px 13px;
       border-radius: 6px;
       font-size: 13px;
@@ -518,7 +524,7 @@
     }
 
     .run:hover {
-      background: #edddff;
+      background: #ffe5ee;
     }
 
     /* FOOTER */
@@ -534,7 +540,7 @@
     }
 
     .end strong {
-      color: #7253a6;
+      color: #a34f70;
     }
 
     .end a {
@@ -545,9 +551,10 @@
       text-decoration: underline;
     }
 
-    /* MOBILE SCREEN STYLES */
+    /* MOBILE AND TABLET DESIGN */
 
     @media (max-width: 770px) {
+
       .wrap {
         padding: 0 22px;
       }
@@ -588,6 +595,7 @@
     }
 
     @media (max-width: 390px) {
+
       .navlinks {
         gap: 10px;
         font-size: 12px;
@@ -647,7 +655,9 @@
 
     <header class="nav">
 
-      <a href="#top" class="brand">nuran<span>.</span></a>
+      <a href="#top" class="brand">
+        nuran<span>.</span>
+      </a>
 
       <nav class="navlinks" aria-label="Page navigation">
         <a href="#about">About</a>
@@ -691,15 +701,16 @@
 
         </div>
 
-        <!-- NOTEBOOK ILLUSTRATION -->
+        <!-- DECORATIVE NOTEBOOK -->
 
         <div class="hero-art"
-             aria-label="Illustrated notebook with cat, book and coding stickers"
-             role="img">
+             role="img"
+             aria-label="Illustrated notebook with cat, book and coding stickers">
 
-          <span class="sparkle one" aria-hidden="true">✦</span>
+          <span class="sparkle one" aria-hidden="true">✿</span>
 
           <div class="notebook">
+
             <small>MY LITTLE CORNER</small>
 
             <h2>
@@ -709,19 +720,28 @@
             </h2>
 
             <p>print("hello world!")</p>
+
           </div>
 
-          <div class="sticker cat" aria-hidden="true">🐱</div>
-          <div class="sticker book" aria-hidden="true">📖</div>
-          <div class="sticker code" aria-hidden="true">&lt;/&gt;</div>
+          <div class="sticker cat" aria-hidden="true">
+            🐱
+          </div>
 
-          <span class="sparkle two" aria-hidden="true">✧</span>
+          <div class="sticker book" aria-hidden="true">
+            📖
+          </div>
+
+          <div class="sticker code" aria-hidden="true">
+            &lt;/&gt;
+          </div>
+
+          <span class="sparkle two" aria-hidden="true">❀</span>
 
         </div>
 
       </section>
 
-      <!-- MY INTERESTS -->
+      <!-- MY HOBBIES -->
 
       <section class="section" id="interests">
 
@@ -733,38 +753,62 @@
 
         <div class="hobbies">
 
+          <!-- READING -->
+
           <article class="hobby">
+
             <div class="symbol" aria-hidden="true">📚</div>
+
             <h3>Reading</h3>
+
             <p>
               Discovering new worlds, one page at a time.
             </p>
+
           </article>
 
+          <!-- CODING -->
+
           <article class="hobby">
+
             <div class="symbol" aria-hidden="true">💻</div>
+
             <h3>Coding</h3>
+
             <p>
               Turning ideas into things that actually work.
             </p>
+
           </article>
 
+          <!-- WRITING -->
+
           <article class="hobby">
+
             <div class="symbol" aria-hidden="true">✍️</div>
+
             <h3>Writing</h3>
+
             <p>
               Putting thoughts, stories and imagination
               into words.
             </p>
+
           </article>
 
+          <!-- CATS -->
+
           <article class="hobby">
+
             <div class="symbol" aria-hidden="true">🐾</div>
+
             <h3>Cats</h3>
+
             <p>
               Because life is a little better with some
               whiskers and paws.
             </p>
+
           </article>
 
         </div>
@@ -797,7 +841,7 @@
 
           </div>
 
-          <!-- CODE EXAMPLE -->
+          <!-- INTERACTIVE CODE EXAMPLE -->
 
           <div class="editor">
 
